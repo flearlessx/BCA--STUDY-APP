@@ -1,10 +1,9 @@
-
 {
   "id": "./",
-  "name": "My Study App",
-  "short_name": "My Study",
-  "description": "BCA Study App - Learn Today, Lead Tomorrow",
-  "start_url": "./index.html",
+  "name": "BCA Study App",
+  "short_name": "BCA Study",
+  "description": "BCA Study Material for Students",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
