@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.bcastudy.studentapp",
+        "sha256_cert_fingerprints": ["11:B5:D2:BD:DB:29:1F:A7:5A:8B:36:82:92:63:A8:C3:B4:1A:65:B7:54:DF:46:2F:E7:8A:7D:33:76:6E:6E:45"]
+      }
+    }]
