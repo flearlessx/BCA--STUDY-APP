@@ -2,79 +2,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>BCA Semester 1 Study App</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>BCA Study App</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="header">
-    <h1>BCA Study App</h1>
-    <p>Semester 1 Learning Portal</p>
-  </header>
+    <header class="header">
+        <h1>BCA Study App</h1>
+        <p>Your Complete Semester 1 Learning Platform</p>
+    </header>
 
-  <nav class="navbar">
-    <button onclick="showHome()">Home</button>
-    <button onclick="showSubjects()">Subjects</button>
-    <button onclick="showTest()">Practice Test</button>
-  </nav>
+    <nav class="navbar">
+        <button onclick="showPage('homePage')">Home</button>
+        <button onclick="showPage('subjectsPage')">Subjects</button>
+        <button onclick="showPage('testPage')">Online Test</button>
+    </nav>
 
-  <main class="container">
+    <main class="container">
 
-    <section id="homePage">
-      <div class="welcome">
-        <h2>Welcome to BCA Study App</h2>
-        <p>Learn, Practice and Prepare for Your Examination.</p>
-        <button onclick="showSubjects()">Start Learning</button>
-      </div>
-      <div id="dashboard"></div>
-    </section>
+        <section id="homePage" class="page active">
+            <div class="welcome-card">
+                <h2>Welcome to BCA Study App</h2>
+                <p>Study notes, important questions, answers and MCQs in one place.</p>
+                <button class="primary-btn" onclick="showPage('subjectsPage')">
+                    Start Learning
+                </button>
+            </div>
 
-    <section id="subjectsPage" class="hidden">
-      <h2>All Subjects</h2>
-      <div id="subjectList"></div>
-    </section>
+            <h2>Our Features</h2>
+            <div class="feature-grid">
+                <div class="card">Chapter-wise Notes</div>
+                <div class="card">Short Questions</div>
+                <div class="card">Long Answers</div>
+                <div class="card">MCQ Practice</div>
+                <div class="card">Online Test</div>
+            </div>
+        </section>
 
-    <section id="chaptersPage" class="hidden">
-      <button onclick="showSubjects()">Back to Subjects</button>
-      <h2 id="subjectTitle"></h2>
-      <div id="chapterList"></div>
-    </section>
+        <section id="subjectsPage" class="page">
+            <h2>All Subjects</h2>
+            <div id="subjectsList" class="subject-grid"></div>
+        </section>
 
-    <section id="studyPage" class="hidden">
-      <button onclick="backToChapters()">Back to Chapters</button>
-      <h2 id="chapterTitle"></h2>
+        <section id="chaptersPage" class="page">
+            <button class="back-btn" onclick="showPage('subjectsPage')">← Back</button>
+            <h2 id="subjectTitle">Chapters</h2>
+            <div id="chaptersList"></div>
+        </section>
 
-      <div class="tabs">
-        <button onclick="showTab('notes')">Notes</button>
-        <button onclick="showTab('definitions')">Definitions</button>
-        <button onclick="showTab('short')">Short Q&A</button>
-        <button onclick="showTab('long')">Long Q&A</button>
-        <button onclick="showTab('mcq')">MCQ</button>
-      </div>
+        <section id="studyPage" class="page">
+            <button class="back-btn" onclick="showPage('chaptersPage')">← Back</button>
+            <h2 id="chapterTitle">Chapter</h2>
 
-      <div id="studyContent"></div>
-    </section>
+            <div class="tabs">
+                <button onclick="showTab('notes')">Notes</button>
+                <button onclick="showTab('definitions')">Definitions</button>
+                <button onclick="showTab('short')">Short Q&A</button>
+                <button onclick="showTab('long')">Long Q&A</button>
+                <button onclick="showTab('mcq')">MCQ</button>
+            </div>
 
-    <section id="testPage" class="hidden">
-      <h2>Practice Test</h2>
-      <p>Select your subject:</p>
-      <select id="testSubject">
-        <option value="all">All Subjects</option>
-      </select>
-      <button onclick="startTest()">Start Test</button>
-      <div id="testContent"></div>
-    </section>
+            <div id="notes" class="tab-content active"></div>
+            <div id="definitions" class="tab-content"></div>
+            <div id="short" class="tab-content"></div>
+            <div id="long" class="tab-content"></div>
+            <div id="mcq" class="tab-content"></div>
+        </section>
 
-  </main>
+        <section id="testPage" class="page">
+            <h2>Online Test</h2>
+            <p>Practice your BCA Semester 1 knowledge.</p>
+            <div id="testArea"></div>
+        </section>
 
-  <footer>
-    <p>BCA Semester 1 Study App</p>
-    <p>Learn Today, Succeed Tomorrow</p>
-  </footer>
+    </main>
 
-  <script src="script.js"></script>
+    <footer class="footer">
+        <p>© 2026 BCA Study App | Learn and Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
