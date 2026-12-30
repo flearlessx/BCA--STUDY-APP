@@ -1,56 +1,80 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="./manifest.json">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Study App | BCA Semester 1</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>BCA Semester 1 Study App</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
-<header class="hero">
-  <div class="brand">📚 My Study App</div>
-  <p>Learn Today, Lead Tomorrow</p>
-  <span>BCA Semester 1 • Hindi + English</span>
-</header>
 
-<section class="welcome">
-  <h1>Welcome, Student!</h1>
-  <p>अपने BCA Semester 1 के Subjects, Chapters और Study Material एक जगह पढ़ें।</p>
-  <input id="searchBox" type="search" placeholder="Search subject or chapter..." oninput="searchStudy()">
-</section>
+  <header class="header">
+    <h1>BCA Study App</h1>
+    <p>Semester 1 Learning Portal</p>
+  </header>
 
-<main>
-  <section class="panel">
-    <div class="section-heading">
-      <div><h2>Choose a Subject</h2><p>अपना विषय चुनें</p></div>
-      <button class="light-btn" onclick="showHome()">Home</button>
-    </div>
-    <div id="subjectGrid" class="grid"></div>
-  </section>
-  <section id="study-content" class="panel content-panel">
-    <div class="empty-state">
-      <div class="big-icon">📖</div>
-      <h2>Start Learning</h2>
-      <p>ऊपर से कोई Subject चुनें। फिर Chapter और Notes / Questions / MCQ चुनें।</p>
-    </div>
-  </section>
-</main>
-<footer>© 2026 My Study App • BCA Semester 1</footer>
-<script src="script.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js")
-      .then(function () {
-        console.log("Service Worker Registered!");
-      })
-      .catch(function (error) {
-        console.log("Service Worker Error:", error);
-      });
-  });
-}
-</script>
+  <nav class="navbar">
+    <button onclick="showHome()">Home</button>
+    <button onclick="showSubjects()">Subjects</button>
+    <button onclick="showTest()">Practice Test</button>
+  </nav>
+
+  <main class="container">
+
+    <section id="homePage">
+      <div class="welcome">
+        <h2>Welcome to BCA Study App</h2>
+        <p>Learn, Practice and Prepare for Your Examination.</p>
+        <button onclick="showSubjects()">Start Learning</button>
+      </div>
+      <div id="dashboard"></div>
+    </section>
+
+    <section id="subjectsPage" class="hidden">
+      <h2>All Subjects</h2>
+      <div id="subjectList"></div>
+    </section>
+
+    <section id="chaptersPage" class="hidden">
+      <button onclick="showSubjects()">Back to Subjects</button>
+      <h2 id="subjectTitle"></h2>
+      <div id="chapterList"></div>
+    </section>
+
+    <section id="studyPage" class="hidden">
+      <button onclick="backToChapters()">Back to Chapters</button>
+      <h2 id="chapterTitle"></h2>
+
+      <div class="tabs">
+        <button onclick="showTab('notes')">Notes</button>
+        <button onclick="showTab('definitions')">Definitions</button>
+        <button onclick="showTab('short')">Short Q&A</button>
+        <button onclick="showTab('long')">Long Q&A</button>
+        <button onclick="showTab('mcq')">MCQ</button>
+      </div>
+
+      <div id="studyContent"></div>
+    </section>
+
+    <section id="testPage" class="hidden">
+      <h2>Practice Test</h2>
+      <p>Select your subject:</p>
+      <select id="testSubject">
+        <option value="all">All Subjects</option>
+      </select>
+      <button onclick="startTest()">Start Test</button>
+      <div id="testContent"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>BCA Semester 1 Study App</p>
+    <p>Learn Today, Succeed Tomorrow</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
